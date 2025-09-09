@@ -1,3 +1,6 @@
+'use client';
+
+import LogoutButton from '@/app/(auth)/_components/logout-button';
 import Link from 'next/link';
 
 const navItems = [
@@ -14,6 +17,9 @@ const Nav = () => {
             <Link href={item.href}>{item.name}</Link>
           </li>
         ))}
+        <li>
+          <LogoutButton />
+        </li>
       </ul>
     </nav>
   );

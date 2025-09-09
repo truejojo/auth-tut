@@ -1,4 +1,4 @@
-import React from 'react';
+import { LogOut } from 'lucide-react';
 
 const LogoutButton = () => {
   const handleLogout = () => {
@@ -6,8 +6,8 @@ const LogoutButton = () => {
   };
 
   return (
-    <button type='button' onClick={handleLogout}>
-      Logout
+    <button type='button' title='Logout' onClick={handleLogout}>
+      <LogOut />
     </button>
   );
 };
