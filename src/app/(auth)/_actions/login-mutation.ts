@@ -1,10 +1,10 @@
 import { signIn } from '@/lib/auth-client';
-import { loginSchema } from '@/app/(auth)/_validation/login-schema';
+import { loginSchema } from '@/app/(auth)/_validations/login-schema';
 
 export async function loginMutation(formData: FormData) {
   const values = {
-    email: String(formData.get('email')),
-    password: String(formData.get('password')),
+    email: String(formData.get('email')).trim(),
+    password: String(formData.get('password')).trim(),
   };
 
   const result = loginSchema.safeParse(values);

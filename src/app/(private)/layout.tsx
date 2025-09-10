@@ -1,11 +1,18 @@
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { HeaderNav } from '@/components/site/header';
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+const Layout = async ({ children }: { children: React.ReactNode }) => {
+  const cookieStore = await cookies();
+  const sessionToken = cookieStore.get('better-auth.session_token');
+  if (!sessionToken) {
+    redirect('/login');
+  }
   return (
-    <div>
+    <>
       <HeaderNav />
       <main>{children}</main>
-    </div>
+    </>
   );
 };
 

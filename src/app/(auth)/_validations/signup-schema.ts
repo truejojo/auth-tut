@@ -6,3 +6,5 @@ export const signupSchema = z.object({
   email: z.string().email('Bitte eine gültige E-Mail eingeben'),
   password: z.string().min(6, 'Passwort muss mindestens 6 Zeichen haben'),
 });
+
+export type SignupSchemaType = z.infer<typeof signupSchema>;

@@ -1,11 +1,13 @@
+import { cookies } from 'next/headers';
 import { HeaderLogin, HeaderNav } from '@/components/site/header';
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
-  const isLoggedIn = false;
+const Layout = async ({ children }: { children: React.ReactNode }) => {
+  const cookieStore = await cookies();
+  const sessionToken = cookieStore.get('better-auth.session_token');
 
   return (
     <>
-      {isLoggedIn ? <HeaderNav /> : <HeaderLogin />}
+      {sessionToken ? <HeaderNav /> : <HeaderLogin />}
       <main>{children}</main>
     </>
   );
