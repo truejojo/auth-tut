@@ -1,8 +1,15 @@
+'use client';
+
 import { LogOut } from 'lucide-react';
+import { signOut } from '@/lib/auth-client';
+import { useRouter } from 'next/navigation';
 
 const LogoutButton = () => {
-  const handleLogout = () => {
-    console.log('Logout clicked');
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await signOut();
+    router.push('/');
   };
 
   return (

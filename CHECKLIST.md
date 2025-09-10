@@ -197,3 +197,26 @@
 - FINISH PART 7
 
 THANK YOU FOR WATCHING
+
+1. Migration & Seed-Daten
+   Prüfe, ob das Prisma-Schema korrekt ist.
+   Führe die Migration aus (npx prisma migrate dev --name init).
+   Erstelle ein Seed-Skript mit 3 Usern (1x admin, 2x user, verschiedene Farben).
+   Lade die Seed-Daten in die Supabase-Datenbank.
+2. Auth-Logik einrichten
+   Richte better-auth in deinem Projekt ein (Konfiguration, .env prüfen).
+   Implementiere Login und Logout (UI und Logik).
+   Teste die Authentifizierung (Login/Logout).
+3. Registrierung (Signup)
+   Füge ein Signup-Formular hinzu (UI und Logik).
+   Implementiere die Registrierung mit Zod-Validierung (client- und serverseitig).
+   Teste die Registrierung.
+4. Private Pfade & Session-Logik
+   Richte Middleware/Schutz für private Routen ein (nur mit Session sichtbar).
+   Implementiere die Logik an den richtigen Stellen (z.B. Seiten, Komponenten).
+   Teste die Zugriffssteuerung.
+5. Zod-Validierung
+   Implementiere clientseitige Zod-Validierung (Formular).
+   Implementiere serverseitige Zod-Validierung (API/Actions).
+   Teste die Validierung und Fehlerausgabe.
+   s
