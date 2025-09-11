@@ -1,12 +1,18 @@
 import Link from 'next/link';
 import { LogIn } from 'lucide-react';
 import Nav from '@/components/site/nav';
+import { ContainerLarge } from '@/components/wrapper/container';
+import { ChildrenProp } from '@/types/fundamentals';
+import Logo from '@/components/site/logo';
+import LogoutButton from '@/app/(auth)/_components/logout-button';
 
-const Header = ({ children }: { children: React.ReactNode }) => {
+const Header = ({ children }: ChildrenProp) => {
   return (
-    <header>
-      <span>Logo</span>
-      {children}
+    <header className='bg-emerald-600 py-2'>
+      <ContainerLarge className='flex justify-between items-center'>
+        <Logo />
+        {children}
+      </ContainerLarge>
     </header>
   );
 };
@@ -25,8 +31,9 @@ const HeaderNav = () => {
   return (
     <Header>
       <Nav />
+      <LogoutButton />
     </Header>
   );
 };
 
-export { HeaderLogin, HeaderNav };
+export { Header, HeaderLogin, HeaderNav };

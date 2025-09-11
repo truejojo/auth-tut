@@ -1,25 +1,20 @@
 'use client';
-
-import LogoutButton from '@/app/(auth)/_components/logout-button';
 import Link from 'next/link';
 
 const navItems = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
   { name: 'Games', href: '/games' },
+  { name: 'Settings', href: '/settings' },
+  { name: 'Dashboard', href: '/dashboard' },
 ];
 const Nav = () => {
   return (
     <nav>
-      <ul>
+      <ul className='flex gap-4'>
         {navItems.map((item) => (
           <li key={item.name}>
             <Link href={item.href}>{item.name}</Link>
           </li>
         ))}
-        <li>
-          <LogoutButton />
-        </li>
       </ul>
     </nav>
   );

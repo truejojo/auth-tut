@@ -2,8 +2,12 @@
 
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { loginMutation } from '../_actions/login-mutation';
+import { loginMutation } from '@/app/(auth)/_actions/login-mutation';
+import {
+  AuthForm,
+  AuthFieldWrapper,
+  AuthSubmitButton,
+} from '@/app/(auth)/_components/elements';
 
 const LoginForm = () => {
   async function handleSubmit(evt: React.FormEvent<HTMLFormElement>) {
@@ -21,21 +25,19 @@ const LoginForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className='max-w-sm w-full space-y-4'>
-      <div className='space-y-2'>
+    <AuthForm handleSubmit={handleSubmit}>
+      <AuthFieldWrapper>
         <Label htmlFor='email'>Email</Label>
         <Input type='email' id='email' name='email' />
-      </div>
+      </AuthFieldWrapper>
 
-      <div className='space-y-2'>
+      <AuthFieldWrapper>
         <Label htmlFor='password'>Password</Label>
         <Input type='password' id='password' name='password' />
-      </div>
+      </AuthFieldWrapper>
 
-      <Button type='submit' className='w-full'>
-        Login
-      </Button>
-    </form>
+      <AuthSubmitButton>Login</AuthSubmitButton>
+    </AuthForm>
   );
 };
 

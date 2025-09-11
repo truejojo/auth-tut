@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { HeaderLogin, HeaderNav } from '@/components/site/header';
+import { Container } from '@/components/wrapper/container';
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
   const cookieStore = await cookies();
@@ -8,7 +9,9 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       {sessionToken ? <HeaderNav /> : <HeaderLogin />}
-      <main>{children}</main>
+      <main>
+        <Container>{children}</Container>
+      </main>
     </>
   );
 };

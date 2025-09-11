@@ -1,12 +1,17 @@
-import {} from 'next/dist/server/app-render/dynamic-rendering';
 import LoginForm from '@/app/(auth)/_components/login-form';
+import { H1 } from '@/components/elements/headlines';
+import LinkElement from '@/components/elements/link';
 
 const LoginPage = () => {
   return (
-    <div>
-      <h1>LoginPage</h1>
+    <>
+      <H1>Login</H1>
       <LoginForm />
-    </div>
+      <p>
+        Noch keinen Account?{' '}
+        <LinkElement href='/signup'>Hier registrieren!</LinkElement>
+      </p>
+    </>
   );
 };
 

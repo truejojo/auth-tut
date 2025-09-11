@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --dynamic-100: #d1fae5;
+  --dynamic-200: #a7f3d0;
+  --dynamic-400: #34d399;
+  --dynamic-600: #059669;
+  --dynamic-700: #047857;
+  --dynamic-800: rgba(6, 95, 70, 1);
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.fbg-container {
+  width: calc(100% - 1rem);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.fbg-container-width {
+  width: calc(100% - 1rem);
+  max-width: 1160px;
+  margin-inline: auto;
+}
