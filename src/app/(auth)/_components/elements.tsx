@@ -28,7 +28,7 @@ const AuthSubmitButton = ({ children }: ChildrenProp) => {
   return (
     <Button
       type='submit'
-      className='w-full bg-emerald-600 text-white uppercase hover:bg-emerald-300 hover:text-slate-900 mt-3 tracking-widest'
+      className='w-full uppercase bg-rose-600  hover:bg-rose-400 text-white  mt-3 tracking-widest'
     >
       {children}
     </Button>
