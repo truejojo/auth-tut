@@ -12,7 +12,9 @@ const Nav = () => {
       <ul className='flex gap-4'>
         {navItems.map((item) => (
           <li key={item.name}>
-            <Link href={item.href}>{item.name}</Link>
+            <Link href={item.href} className='uppercase tracking-wider'>
+              {item.name}
+            </Link>
           </li>
         ))}
       </ul>

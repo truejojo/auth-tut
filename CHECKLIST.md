@@ -1,3 +1,7 @@
+npx tsc -p tsconfig.json --noEmit
+
+###############################
+
 - remove files from `public/*`
 - clear `globals.css`
 - clear `page.tsx`
@@ -198,25 +202,62 @@
 
 THANK YOU FOR WATCHING
 
-1. Migration & Seed-Daten
-   Prüfe, ob das Prisma-Schema korrekt ist.
-   Führe die Migration aus (npx prisma migrate dev --name init).
-   Erstelle ein Seed-Skript mit 3 Usern (1x admin, 2x user, verschiedene Farben).
-   Lade die Seed-Daten in die Supabase-Datenbank.
-2. Auth-Logik einrichten
-   Richte better-auth in deinem Projekt ein (Konfiguration, .env prüfen).
-   Implementiere Login und Logout (UI und Logik).
-   Teste die Authentifizierung (Login/Logout).
-3. Registrierung (Signup)
-   Füge ein Signup-Formular hinzu (UI und Logik).
-   Implementiere die Registrierung mit Zod-Validierung (client- und serverseitig).
-   Teste die Registrierung.
-4. Private Pfade & Session-Logik
-   Richte Middleware/Schutz für private Routen ein (nur mit Session sichtbar).
-   Implementiere die Logik an den richtigen Stellen (z.B. Seiten, Komponenten).
-   Teste die Zugriffssteuerung.
-5. Zod-Validierung
-   Implementiere clientseitige Zod-Validierung (Formular).
-   Implementiere serverseitige Zod-Validierung (API/Actions).
-   Teste die Validierung und Fehlerausgabe.
-   s
+1. Login-Form refactor (Client)
+   react-hook-form integrieren
+   zodResolver(loginSchema) anbinden
+   Field-Errors und globalen Fehlerbereich anzeigen
+   Loading/Disabled beim Submit
+   Inputs normalisieren (trim/lowercase wo sinnvoll)
+   aria-invalid setzen
+
+2. Signup-Form refactor (Client)
+   react-hook-form integrieren
+   zodResolver(signupSchema) anbinden
+   Field-Errors und globalen Fehlerbereich anzeigen
+   Loading/Disabled beim Submit
+   Inputs normalisieren
+   Doppelten Mutation-Aufruf entfernen
+   aria-invalid setzen
+
+3. Zod-Schemas schärfen
+   Trim/Normalize in den Schemas abbilden (z.B. email.trim().toLowerCase())
+   Präzisere Fehlermeldungen und ggf. Min/Max-Constraints
+
+4. Server Actions vereinheitlichen
+   Konsistente Response-Form: { success, fieldErrors?, formError? }
+   better-auth Fehler sauber mappen (keine sensiblen Details)
+   Erfolgsfälle sauber behandeln (Redirect/Callback)
+
+5. UI-Error-Mapping finalisieren
+   form.setError für feldbezogene Fehler nutzen
+   Form-Fehler (formError) sichtbar rendern
+   Erfolgsredirects sicherstellen
+
+6. QA: Typecheck und Smoke-Test
+   Lint/Typecheck laufen lassen
+   Manuelle Tests für Login/Signup
+   Prüfen: Redirects, Header-Gruß, Games-Begrüßung
+
+#########################################################
+
+Settings-Seite: Profil bearbeiten (Name/Color ändern), Passwort ändern
+
+Farbe direkt mit unserem Dialog ändern.
+Optional: Passwort ändern mit aktuellem Passwort + neues Passwort + Stärke-Check.
+Password-Stärke-Feedback
+
+Live-Anzeige der Stärke beim Tippen (z. B. Balken + Hinweise).
+Client-seitig mit Zod-Regeln (z. B. min Länge, Zahl, Sonderzeichen), serverseitig gespiegelt.
+OAuth-Provider ergänzen (Google, GitHub)
+
+Besserer Onboarding-Fluss, weniger Friction.
+better-auth unterstützt mehrere Provider; wir verdrahten Login/Signup Buttons + Routes.
+Tests hinzufügen
+
+Minimal: Zod-Tests für Signup-/Login-Schemas.
+Component-Tests für Form-Fehler-Mapping (z. B. React Testing Library).
+Security/Polish
+
+Rate-Limiting auf Auth-Endpoints.
+Lockout/Delays bei zu vielen Fehlversuchen.
+i18n der Fehlermeldungen (z. B. de/en).

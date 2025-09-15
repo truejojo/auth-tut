@@ -17,6 +17,8 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      // Ignore generated Prisma client/runtime files
+      "src/generated/**",
       "next-env.d.ts",
     ],
   },

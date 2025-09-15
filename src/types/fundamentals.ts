@@ -7,3 +7,7 @@ export type ClassNameProp = {
 };
 
 export type ChildrenClassNameProp = ChildrenProp & ClassNameProp;
+
+export type CenterProps = ChildrenClassNameProp & {
+  fullScreen?: boolean;
+};

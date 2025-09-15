@@ -1,6 +1,5 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-// import { getUserBySession } from '@/lib/auth'; // Hilfsfunktion, die User anhand Session holt
 
 const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
   const cookieStore = await cookies();
@@ -9,10 +8,7 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
     redirect('/login');
   }
 
-  // const user = await getUserBySession(sessionToken.value);
-  // if (!user || user.role !== 'admin') {
-  //   redirect('/games'); // oder Fehlerseite
-  // }
+  // check if user and if user is admin
 
   return <>{children}</>;
 };

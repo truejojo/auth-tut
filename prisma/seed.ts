@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { Role, Color } from '@/generated/prisma';
 import { prisma } from '@/lib/prisma';
 
-async function main() {
+async function init() {
   // Bestehende User löschen
   await prisma.user.deleteMany();
 
@@ -60,7 +60,7 @@ async function main() {
   console.log('Seed erfolgreich ausgeführt!');
 }
 
-main()
+init()
   .catch((e) => {
     console.error(e);
     process.exit(1);

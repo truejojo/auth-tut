@@ -3,16 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --dynamic-100: #d1fae5;
-  --dynamic-200: #a7f3d0;
-  --dynamic-400: #34d399;
-  --dynamic-600: #059669;
-  --dynamic-700: #047857;
-  --dynamic-800: rgba(6, 95, 70, 1);
-}
-
-body {
+.fgb-grid {
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;

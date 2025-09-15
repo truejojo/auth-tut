@@ -2,12 +2,19 @@ import { Button } from '@/components/ui/button';
 import { ChildrenProp } from '@/types/fundamentals';
 
 type AuthFormProps = ChildrenProp & {
-  handleSubmit: (evt: React.FormEvent<HTMLFormElement>) => void;
+  // Unterstützt sowohl klassische onSubmit-Handler als auch react-hook-form handleSubmit
+  handleSubmit:
+    | React.FormEventHandler<HTMLFormElement>
+    | ((e?: React.BaseSyntheticEvent) => unknown | Promise<unknown>);
 };
 
 const AuthForm = ({ handleSubmit, children }: AuthFormProps) => {
   return (
-    <form onSubmit={handleSubmit} className='space-y-4'>
+    <form
+      onSubmit={handleSubmit as React.FormEventHandler<HTMLFormElement>}
+      noValidate
+      className='space-y-4'
+    >
       {children}
     </form>
   );
@@ -28,4 +35,12 @@ const AuthSubmitButton = ({ children }: ChildrenProp) => {
   );
 };
 
-export { AuthForm, AuthFieldWrapper, AuthSubmitButton };
+const ErrorMessage = ({
+  errorMessage,
+}: {
+  errorMessage: string | undefined;
+}) => {
+  return <p className='text-red-500 text-sm'>{errorMessage}</p>;
+};
+
+export { AuthForm, AuthFieldWrapper, AuthSubmitButton, ErrorMessage };

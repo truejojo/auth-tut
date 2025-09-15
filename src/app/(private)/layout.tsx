@@ -2,6 +2,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { HeaderNav } from '@/components/site/header';
 import { Container } from '@/components/wrapper/container';
+import { prisma } from '@/lib/prisma';
+import Main from '@/components/wrapper/main';
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
   const cookieStore = await cookies();
@@ -11,12 +13,18 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
     redirect('/login');
   }
 
+  // Load the session with user to get color
+  const session = await prisma.session.findUnique({
+    where: { token: sessionToken.value },
+    include: { user: true },
+  });
+
   return (
     <>
       <HeaderNav />
-      <main>
+      <Main>
         <Container>{children}</Container>
-      </main>
+      </Main>
     </>
   );
 };

@@ -19,7 +19,7 @@ export default async function RootLayout({
   return (
     <html lang='en'>
       <body
-        className={`${inter.variable} ${merriweather.variable} antialiased text-white text-lg bg-emerald-300`}
+        className={`${inter.variable} ${merriweather.variable} antialiased text-white text-lg fgb-grid bg-emerald-300`}
       >
         {children}
         <Footer />

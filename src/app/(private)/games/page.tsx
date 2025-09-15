@@ -1,5 +1,15 @@
+'use client';
+
+import { useUserName } from '@/hooks/use-user';
+
 const GamesPage = () => {
-  return <div>GamesPage</div>;
+  const name = useUserName();
+
+  return (
+    <>
+      <h1>Willkommen im Spielebereich{name ? `, ${name}` : ''}!</h1>
+    </>
+  );
 };
 
 export default GamesPage;

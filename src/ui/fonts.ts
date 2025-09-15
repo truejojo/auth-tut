@@ -5,6 +5,7 @@ export const inter = Inter({
 
   variable: '--font-inter-sans',
 });
+
 export const merriweather = Merriweather({
   subsets: ['latin'],
   variable: '--font-merriweather-serif',

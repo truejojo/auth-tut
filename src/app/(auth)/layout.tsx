@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { Header } from '@/components/site/header';
 import Main from '@/components/wrapper/main';
+import Center from '@/components/wrapper/center';
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
   const cookieStore = await cookies();
@@ -14,10 +15,12 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       <Header />
-      <Main className='flex justify-center items-center mx-auto '>
-        <div className='bg-emerald-200 py-10 px-6 space-y-8 rounded-lg shadow-lg'>
-          {children}
-        </div>
+      <Main>
+        <Center>
+          <div className='bg-emerald-200 py-10 px-6 space-y-8 rounded-lg shadow-lg'>
+            {children}
+          </div>
+        </Center>
       </Main>
     </>
   );
